@@ -444,3 +444,6 @@ body, .header, .item, .buybar, .mnav nav, .pack { transition: background-color .
 .oil__grid { display: grid; grid-template-columns: 180px minmax(0, .8fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 @media (max-width: 1080px) { .oil__grid { grid-template-columns: 1fr; } .oil .shot { max-width: 420px; } }
 
+
+/* на телефоне уведомление над нижней панелью покупки, а не поверх неё */
+@media (max-width: 820px) { .toast { bottom: calc(82px + env(safe-area-inset-bottom)); max-width: calc(100vw - 32px); white-space: nowrap; } }
