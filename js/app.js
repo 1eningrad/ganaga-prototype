@@ -50,9 +50,7 @@
       const a = e.target.closest('[data-thumb]'); if (!a) return;
       e.preventDefault();
       $$('[data-thumb]').forEach(x => x.toggleAttribute('aria-current', x === a));
-      const href = a.getAttribute('href'), fx = main.closest('[data-fx]');
-      if (fx) { const first = href === main.dataset.srcPhoto; main.src = first ? main.dataset.base : href; fx.classList.toggle('fx--off', !first); }
-      else main.src = href;
+      main.src = a.getAttribute('href');
     });
 
     let qty = 1; const out = $('.qty output');
@@ -72,34 +70,6 @@
   /* ---------- ссылка на вопрос в FAQ (например, «Доставка») раскрывает ответ ---------- */
   const openTarget = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el?.tagName === 'DETAILS') el.open = true; };
   addEventListener('hashchange', openTarget); openTarget();
-
-  /* ---------- крышка откручивается: при наведении на товар, на телефоне — когда карточка в центре экрана ---------- */
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const UNSCREW = [
-    { transform: 'none', offset: 0 },
-    { transform: 'rotate(-13deg)', offset: .18 },
-    { transform: 'translateY(-1%) rotate(3deg)', offset: .32 },
-    { transform: 'translateY(-4%) rotate(-15deg)', offset: .48 },
-    { transform: 'translateY(-7%) rotate(0deg)', offset: .62 },
-    { transform: 'translate(4%, -26%) rotate(-24deg)', offset: 1 },
-  ];
-  $$('[data-fx]').forEach(fx => {
-    const lid = $('.fx__lid', fx); let anim;
-    const open = () => { if (calm || fx.classList.contains('fx--off')) return;
-      if (anim) { anim.playbackRate = 1; anim.play(); return; }
-      anim = lid.animate(UNSCREW, { duration: 1100, easing: 'cubic-bezier(.3,.6,.25,1)', fill: 'forwards' }); };
-    const close = () => { if (!anim) return; anim.playbackRate = -1.6; anim.play(); };
-    const host = fx.closest('.item, .pdp__main') || fx;
-    host.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(); });
-    host.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') close(); });
-    host.addEventListener('focusin', open); host.addEventListener('focusout', close);
-    fx.lidOpen = open; fx.lidClose = close;
-  });
-  if (!matchMedia('(hover: hover)').matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.lidOpen() : e.target.lidClose()),
-      { rootMargin: '-35% 0px -35% 0px' });
-    $$('[data-fx]').forEach(fx => io.observe(fx));
-  }
 
   /* ---------- тема: по умолчанию как в системе, выбор запоминается ---------- */
   const root = document.documentElement, toggle = $('[data-theme-toggle]');
