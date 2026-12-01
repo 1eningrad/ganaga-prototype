@@ -358,7 +358,7 @@ em.serif { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .fact:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .prep { grid-template-columns: 1fr; }
   .footer__cols { grid-template-columns: 1fr 1fr; }
-  .pdp { grid-template-columns: 1fr; }
+  .pdp { grid-template-columns: minmax(0, 1fr); }
   .pdp__media { border-right: 0; }
   .pdp__main { position: static; }
   .pdp__info { padding: 24px var(--pad) 32px; }
