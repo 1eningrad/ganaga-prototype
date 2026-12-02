@@ -46,7 +46,7 @@
   /* ---------- страница вкуса ---------- */
   const main = $('[data-main]');
   if (main) {
-    $('.thumbs').addEventListener('click', e => {
+    $('.thumbs')?.addEventListener('click', e => {
       const a = e.target.closest('[data-thumb]'); if (!a) return;
       e.preventDefault();
       $$('[data-thumb]').forEach(x => x.toggleAttribute('aria-current', x === a));
